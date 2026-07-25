@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaikh Farhan | Portfolio</title>
+  <style>
+    /* -------------------- GLOBAL STYLES -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f6fa;
+      color: #2f3640;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: #273c75;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #192a56;
+    }
+
+    /* -------------------- HEADER -------------------- */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      color: #273c75;
+      font-weight: 700;
+    }
+
+    nav a {
+      margin-left: 20px;
+      font-weight: 500;
+    }
+
+    /* -------------------- HERO SECTION -------------------- */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(135deg, #dcdde1, #f5f6fa);
+      padding: 0 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h3 {
+      font-size: 1.4rem;
+      color: #718093;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* -------------------- SECTIONS -------------------- */
+    section {
+      padding: 100px 10%;
+    }
+
+    /* -------------------- ABOUT -------------------- */
+    .about {
+      text-align: center;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .about h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #273c75;
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* -------------------- CREDENTIALS -------------------- */
+    .credentials {
+      background: #ffffff;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      margin-top: 50px;
+      padding: 80px 10%;
+    }
+
+    .credentials h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #273c75;
+    }
+
+    .credentials-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .credential {
+      background: #f5f6fa;
+      padding: 20px 25px;
+      border-radius: 10px;
+      width: 260px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+
+    .credential:hover {
+      transform: translateY(-5px);
+    }
+
+    .credential h3 {
+      color: #40739e;
+      margin-bottom: 10px;
+    }
+
+    .credential p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* -------------------- SKILLS -------------------- */
+    .skills {
+      background: #f5f6fa;
+      text-align: center;
+    }
+
+    .skills h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #273c75;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .skill {
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      font-weight: 600;
+      transition: transform 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+    }
+
+    /* -------------------- CONTACT -------------------- */
+    .contact {
+      background: #ffffff;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact h2 {
+      font-size: 2rem;
+      color: #273c75;
+      margin-bottom: 20px;
+    }
+
+    .socials a {
+      display: inline-block;
+      margin: 10px;
+      font-size: 1.2rem;
+      background: #273c75;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      background: #40739e;
+      transform: translateY(-3px);
+    }
+
+    /* -------------------- FOOTER -------------------- */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #f1f2f6;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* -------------------- ANIMATION -------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- -------------------- HEADER -------------------- -->
+  <header>
+    <h1>Shaikh Farhan</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- -------------------- HERO -------------------- -->
+  <section class="hero">
+    <h2>Hi, I'm <span style="color:#40739e;">Shaikh Farhan</span></h2>
+    <h3>Web Developer crafting modern and responsive digital experiences</h3>
+  </section>
+
+  <!-- -------------------- ABOUT -------------------- -->
+  <section class="about reveal" id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a passionate Web Developer & Software Engineer who loves turning creative ideas into powerful digital experiences.
+      Skilled in front-end and back-end technologies, I enjoy crafting clean, efficient, and responsive designs that leave an impact.
+    </p>
+  </section>
+
+  <!-- -------------------- CREDENTIALS -------------------- -->
+  <section class="credentials reveal" id="credentials">
+    <h2>Credentials</h2>
+    <div class="credentials-container">
+      <div class="credential">
+        <h3>🎓 Education</h3>
+        <p><strong>B.S.C in information technology</strong><br>mumbai University (2025–2028)</p><br>
+        <p><strong>HSC</strong><br>mumbai University(2023-2025)</p>
+      </div>
+
+      <div class="credential">
+        <h3>💼 Experience</h3>
+        <p><strong>Web Developer Intern</strong><br>NOT YET</p>
+      </div>
+
+      <div class="credential">
+        <h3>🏅 Certifications</h3>
+        <p><br>Oracle Cloud Infrastructure (OCI) AI Foundations Associate</p>
+        <p><br>Oracle Cloud Infrastructure 2025 Data Science Professional</p>
+      </div>
+
+      <div class="credential">
+        <h3>🚀 Achievements</h3>
+        <p><br>NOT YET </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------- SKILLS -------------------- -->
+  <section class="skills reveal" id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">C</div>
+      <!--<div class="skill">C++</div>
+      <div class="skill">Python</div>-->
+    </div>
+  </section>
+
+  <!-- -------------------- CONTACT -------------------- -->
+  <section class="contact reveal" id="contact">
+    <h2>Connect With Me</h2>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/farhan-shaikh-830134376?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">LinkedIn</a>
+      <a href="https://www.instagram.com/shk__farhan_95?igsh=bHppbjI3dzRrOWQy" target="_blank">Instagram</a>
+    </div>
+  </section>
+
+  <!-- -------------------- FOOTER -------------------- -->
+  <footer>
+    © 2025 Shaikh Farhan | All Rights Reserved.
+  </footer>
+
+  <!-- -------------------- JS -------------------- -->
+  <script>
+    // Reveal animation
+    window.addEventListener("scroll", reveal);
+    function reveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const revealTop = reveals[i].getBoundingClientRect().top;
+        const revealPoint = 100;
+        if (revealTop < windowHeight - revealPoint) {
+          reveals[i].classList.add("active");
+        } else {
+          reveals[i].classList.remove("active");
+        }
+      }
+    }
+  </script>
+</body>
+</html>
